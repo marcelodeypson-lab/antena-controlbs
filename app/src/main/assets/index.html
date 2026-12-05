@@ -6,10 +6,55 @@
 <section id="home"><div class="search"><span>⌕</span><input id="q" placeholder="Pesquisar material, código ou equipamento..." oninput="search(this.value)"><button onclick="voice()">🎙</button></div><div id="results"></div><div class="title">SETORES INDUSTRIAIS <span id="total"></span></div><div class="grid" id="sectors"></div><div class="actions"><button class="alt" onclick="backup()">⇩ Exportar backup</button><button class="alt" onclick="document.getElementById('restore').click()">⇧ Restaurar backup</button><input id="restore" type="file" accept="application/json" class="hide" onchange="restore(event)"></div></section>
 <section id="sector" class="hide"></section><section id="equipment" class="hide"></section><section id="form" class="hide"></section>
 <script>
-const sectors=[['Moenda','⚙'],['Destilaria','🏭'],['Casa de Força','⚡'],['Tratamento de Água','💧'],['Torres de Refrigeração','❄'],['Caldeira','♨']];
-const cats=[['Rolamento','◉'],['Graxeta / Retentor','◎'],['Acoplamento','⛓'],['Correia','〰'],['Polia','⊙'],['Eixo','╱'],['Rotor','✥'],['Tipo de óleo','◒'],['Selo mecânico','◉'],['Outro componente','＋']];
+const sectors=[['Moenda','⚙'],['Moenda Central','⚙'],['Destilaria','🏭'],['Casa de Força','⚡'],['Tratamento de Água','💧'],['Torres de Refrigeração','❄'],['Caldeira','♨']];
+const cats=[['Rolamento','◉'],['Graxeta / Retentor','◎'],['Acoplamento','⛓'],['Correia','〰'],['Polia','⊙'],['Eixo','╱'],['Rotor','✥'],['Tipo de óleo','◒'],['Selo mecânico','◉'],['Bucha','◍'],['Outro componente','＋']];
 let db;try{db=JSON.parse(localStorage.getItem('mcdb')||'{"equipments":[],"materials":[],"history":[]}')}catch(e){db={equipments:[],materials:[],history:[]}}
 let sec='',eq=null,edit=null;
+function seedMoendaCentral(){
+ if(db.seedMoendaCentral20261205)return;
+ const rows=[
+  {n:'Redutor da esteira metálica de 54°',orig:'Recepção e Preparo',m:[['Rolamento','Rolamento', '30216','']]},
+  {n:'Redutor do Tombador 01',orig:'Recepção e Preparo',m:[['Rolamento','Rolamento intermediário 03','22310 C','2']]},
+  {n:'Redutor da esteira de borracha',orig:'Recepção e Preparo',m:[
+   ['Rolamento','Rolamento de entrada','6313 Z','1'],['Rolamento','Rolamento de entrada','NJ311ECP','1'],['Rolamento','Rolamento intermediário','30309 A PK','1'],['Rolamento','Rolamento intermediário','30307A','1'],['Rolamento','Rolamento de saída','6219 C3 Z','2'],['Graxeta / Retentor','Retentor de entrada','007938A / 5007',''],['Graxeta / Retentor','Retentor de saída','SABO 02938 BRAG','2']
+  ]},
+  {n:'Redutor da intermediária do 2º terno',orig:'Extração',m:[
+   ['Rolamento','Rolamento de entrada','32309 J2/Q','2'],['Rolamento','Rolamento intermediário','30312 J',''],['Rolamento','Rolamento de saída','32026 A','2'],['Graxeta / Retentor','Retentor de entrada','5345 [conferir]',''],['Graxeta / Retentor','Retentor de saída','5566','']
+  ]},
+  {n:'Redutor da intermediária do 3º terno',orig:'Extração',m:[
+   ['Rolamento','Rolamento de entrada','30309 J2/Q','2'],['Rolamento','Rolamento intermediário','30309 J2/Q','2'],['Rolamento','Rolamento de saída','16030',''],['Graxeta / Retentor','Retentor de entrada','01550 BR',''],['Graxeta / Retentor','Retentor de saída','01424 SABO','']
+  ]},
+  {n:'Redutor da intermediária do 4º terno',orig:'Extração',m:[
+   ['Rolamento','Rolamento de entrada','30309 J2/Q','2'],['Rolamento','Rolamento intermediário','30309 J2/Q','2'],['Rolamento','Rolamento de saída','16030',''],['Graxeta / Retentor','Retentor de entrada','01550',''],['Graxeta / Retentor','Retentor de saída','01424','']
+  ]},
+  {n:'Redutor da intermediária do 5º terno',orig:'Extração',m:[
+   ['Rolamento','Rolamento de entrada','30309 J2/Q','2'],['Rolamento','Rolamento intermediário','30309 J2/Q','2'],['Rolamento','Rolamento de saída','16030',''],['Graxeta / Retentor','Retentor de entrada','01550',''],['Graxeta / Retentor','Retentor de saída','01424','']
+  ]},
+  {n:'Redutor Tirador de Área',orig:'Extração',m:[
+   ['Rolamento','Rolamento de entrada','6308-22','2'],['Graxeta / Retentor','Retentor de entrada','00019 BR',''],['Graxeta / Retentor','Retentor de saída','00516 BR','']
+  ]},
+  {n:'Mancal do Ar Espalhador 01',orig:'Geração de Vapor',m:[['Rolamento','Rolamento','22212 EK',''],['Bucha','Bucha','H 312','']]},
+  {n:'Mancal do Espalhador',orig:'Geração de Vapor',m:[['Rolamento','Rolamento','22222 EK',''],['Bucha','Bucha','H 2340','']]},
+  {n:'Mancal do Ar Espalhador 01',orig:'Recepção e Preparo',m:[['Rolamento','Rolamento','22226 EK','']]},
+  {n:'Mancal do Pinhão de Acionamento da Mesa 45°',orig:'Geração de Vapor',m:[['Rolamento','Rolamento','22226 EK','']]},
+  {n:'Mancal do Rolo desaguador',orig:'Recepção e Preparo',m:[['Rolamento','Rolamento','22212 EK','']]},
+  {n:'Mancal do Ventilador Secundário',orig:'Recepção e Preparo / Geração de Vapor',m:[['Bucha','Bucha','H 312',''],['Rolamento','Rolamento','22220 EK','']]},
+  {n:'Mancais Superiores da Esteira de Borracha',orig:'Recepção e Preparo',m:[['Rolamento','Rolamento de entrada','NJ311ECP','1']]},
+  {n:'Redutor Est. Borracha',orig:'Recepção e Preparo',m:[['Rolamento','Rolamento','NJ311ECP','1']]}
+ ];
+ rows.forEach(r=>{
+  let e=db.equipments.find(x=>x.sector==='Moenda Central'&&x.name===r.n);
+  if(!e){e={id:uid(),sector:'Moenda Central',name:r.n,tag:'Cadastro importado da folha',notes:'Setor original indicado na folha: '+r.orig+'. Dados digitalizados em 05/12/2026.'};db.equipments.push(e);}
+  r.m.forEach(v=>{
+   if(!db.materials.some(x=>x.equipmentId===e.id&&x.category===v[0]&&x.name===v[1]&&x.code===v[2])){
+    db.materials.push({id:uid(),equipmentId:e.id,sector:'Moenda Central',category:v[0],name:v[1],code:v[2],brand:'',diameter:'',length:'',thickness:'',qty:v[3],spec:'',notes:(v[2].includes('[conferir]')||v[2].includes('/')?'Leitura da folha; conferir o código no documento original.':'')});
+   }
+  });
+ });
+ db.seedMoendaCentral20261205=true;
+ localStorage.setItem('mcdb',JSON.stringify(db));
+}
+
 const $=id=>document.getElementById(id),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){localStorage.setItem('mcdb',JSON.stringify(db));home()}
 function show(id){['home','sector','equipment','form'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
@@ -30,5 +75,5 @@ function voice(){if(window.AndroidBridge){AndroidBridge.startVoiceSearch();retur
 window.setVoiceQuery=q=>{$('q').value=q;search(q)}
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='mech-control-backup.json';a.click();URL.revokeObjectURL(u)}
 function restore(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.equipments)||!Array.isArray(x.materials))throw 0;if(confirm('Substituir os dados atuais pelo backup?')){db={equipments:x.equipments,materials:x.materials,history:x.history||[]};save();alert('Backup restaurado.')}}catch(e){alert('Backup inválido.')}};r.readAsText(f)}
-home();
+seedMoendaCentral();home();
 </script></body></html>
