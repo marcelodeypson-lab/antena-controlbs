@@ -6,6 +6,7 @@
 <section id="home"><div class="search"><span>⌕</span><input id="q" placeholder="Pesquisar material, código ou equipamento..." oninput="search(this.value)"><button onclick="voice()">🎙</button></div><div id="results"></div><div class="title">SETORES INDUSTRIAIS <span id="total"></span></div><div class="grid" id="sectors"></div><div class="actions"><button class="alt" onclick="backup()">⇩ Exportar backup</button><button class="alt" onclick="document.getElementById('restore').click()">⇧ Restaurar backup</button><input id="restore" type="file" accept="application/json" class="hide" onchange="restore(event)"></div></section>
 <section id="sector" class="hide"></section><section id="equipment" class="hide"></section><section id="form" class="hide"></section>
 <script>
+// Build marker BRILHANTE MANUTENÇÃO 1.3
 const sectors=[['Moenda','⚙'],['Moenda Central','⚙'],['Destilaria','🏭'],['Casa de Força','⚡'],['Tratamento de Água','💧'],['Torres de Refrigeração','❄'],['Caldeira','♨']];
 const cats=[['Rolamento','◉'],['Graxeta / Retentor','◎'],['Acoplamento','⛓'],['Correia','〰'],['Polia','⊙'],['Eixo','╱'],['Rotor','✥'],['Tipo de óleo','◒'],['Selo mecânico','◉'],['Bucha','◍'],['Outro componente','＋']];
 let db;try{db=JSON.parse(localStorage.getItem('mcdb')||'{"equipments":[],"materials":[],"history":[]}')}catch(e){db={equipments:[],materials:[],history:[]}}
